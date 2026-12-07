@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gauri's Fashion</title>
+<title>Gauri's Fashion - Vadi</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial}
 body{background:#fdf2f8;padding:15px}
@@ -12,11 +12,13 @@ p.sub{text-align:center;color:#888;font-size:13px;margin-bottom:12px}
 .nav{display:flex;gap:6px;justify-content:center;margin-bottom:15px;position:sticky;top:0;background:#fdf2f8;padding:5px 0;z-index:10}
 .nav button{flex:1;background:white;border:none;padding:11px 4px;border-radius:10px;color:#be185d;font-weight:bold;font-size:13px;box-shadow:0 2px 5px #ddd;cursor:pointer}
 .nav button.active{background:#be185d;color:white}
-.page{display:none}.page.active{display:block}
+.page{display:none}
+.page.active{display:block}
 .card{background:white;padding:15px;border-radius:15px;box-shadow:0 2px 10px #ddd;margin-bottom:15px}
 label{font-size:13px;font-weight:bold;color:#444}
 input,select{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ddd;border-radius:8px;font-size:15px}
-.row{display:flex;gap:10px}.row>div{flex:1}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
 .btn{width:100%;padding:13px;background:#be185d;color:white;border:none;border-radius:10px;font-size:16px;font-weight:bold;cursor:pointer}
 .order{background:white;border-left:5px solid #be185d;padding:12px;border-radius:10px;margin-bottom:10px;box-shadow:0 1px 5px #ddd}
 .small{font-size:13px;color:#555;line-height:1.6}
@@ -27,7 +29,8 @@ input,select{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ddd;bor
 .rateRow b{color:#be185d}
 .rateEdit{display:flex;gap:8px;margin-bottom:8px;align-items:center}
 .rateEdit input{margin:0}
-.rateEdit input:first-child{flex:2}.rateEdit input:nth-child(2){flex:1}
+.rateEdit input:first-child{flex:2}
+.rateEdit input:nth-child(2){flex:1}
 .miniBtn{padding:9px 12px;border:none;border-radius:8px;color:white;font-weight:bold;cursor:pointer}
 </style>
 </head>
@@ -43,5 +46,123 @@ input,select{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ddd;bor
 <button onclick="showPage('design',this)">👗 Design & Rate</button>
 </div>
 
+<!-- 1. HOME -->
 <div id="home" class="page active">
-<div class="card" style="text-align:center"><h2>Namaskar! 🙏</h2><br><p>Vadi chi Famous Tail
+<div class="card" style="text-align:center">
+<h2>Namaskar! 🙏</h2><br>
+<p>Vadi chi Famous Tailor</p><br>
+<p style="color:#888;font-size:14px">Blouse, Dress, Kurti, Pant<br>Agadi neat ani velvar shivun miltil</p><br>
+<button class="btn" onclick="showPage('new',document.querySelectorAll('.nav button')[1])">➕ Navin Order Ghya</button><br><br>
+<button class="btn" style="background:#059669" onclick="showPage('list',document.querySelectorAll('.nav button')[2])">📋 Order List Bagha</button><br><br>
+<button class="btn" style="background:#7c3aed" onclick="showPage('design',document.querySelectorAll('.nav button')[3])">👗 Design & Rate Bagha</button>
+</div>
+<div class="card" style="text-align:center">
+<p>📍 Vadi, Dist. Satara<br>📞 9699407580<br>⏰ Sakali 10 - Sandhyakali 8</p><br>
+<a href="tel:9699407580" style="display:block;background:#25D366;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold">📞 Call Kara</a>
+</div>
+</div>
+
+<!-- 2. NAVIN ORDER -->
+<div id="new" class="page">
+<div class="card">
+<h3>➕ Navin Order</h3><br>
+<label>Customer Nav</label><input id="name" placeholder="Ex: Sunita Kaki">
+<label>Phone Number</label><input id="phone" type="number" placeholder="98XXXXXXXX">
+<label>Kay Shivaycha?</label>
+<select id="type"><option>Blouse</option><option>Dress</option><option>Pant</option><option>Kurti</option><option>Frock</option></select>
+<label>Delivery Date</label><input id="date" type="date">
+
+<h3 style="margin-top:10px">📏 Map (Measurement)</h3><br>
+<div class="row"><div><label>Length</label><input id="length" type="number"></div><div><label>Chest / Chhati</label><input id="chest" type="number"></div></div>
+<div class="row"><div><label>Kambar / Waist</label><input id="waist" type="number"></div><div><label>Shoulder</label><input id="shoulder" type="number"></div></div>
+<div class="row"><div><label>Sleeve / Bahi Lambi</label><input id="sleeve" type="number"></div><div><label>Dand Gher 💪</label><input id="dand" type="number" placeholder="Ex: 14"></div></div>
+<div class="row"><div><label>Gala - Pudhe</label><input id="galaF" type="number"></div><div><label>Gala - Maghe</label><input id="galaB" type="number"></div></div>
+
+<h3 style="margin-top:10px">💰 Paise</h3><br>
+<div class="row"><div><label>Total Rs</label><input id="total" type="number" oninput="calc()"></div><div><label>Advance Rs</label><input id="adv" type="number" oninput="calc()"></div></div>
+<label>Baki Rs</label><input id="baki" readonly style="background:#ffe4e6;font-weight:bold;color:red">
+<button class="btn" onclick="saveOrder()">✅ Order Save Kara</button>
+</div>
+</div>
+
+<!-- 3. ORDER LIST -->
+<div id="list" class="page">
+<input id="search" placeholder="🔍 Navane Shodha..." oninput="showList()" style="margin-bottom:12px">
+<div id="listBox"></div>
+</div>
+
+<!-- 4. DESIGN & RATE -->
+<div id="design" class="page">
+<div class="card">
+<div style="display:flex;justify-content:space-between;align-items:center"><h3>💰 Rate Card</h3><button class="miniBtn" style="background:#7c3aed" onclick="toggleRateEdit()">✏️ Rate Badla</button></div><br>
+<div id="rateView"></div>
+<div id="rateEditBox" style="display:none">
+<p style="font-size:13px;color:#888;margin-bottom:10px">Nav ani Rate badalun Save dab.</p>
+<div id="rateInputs"></div>
+<button class="btn" style="background:#059669" onclick="saveRates()">✅ Rate Save Kara</button><br><br>
+<button class="btn" style="background:#2563eb" onclick="addRateRow()">➕ Navin Item Add Kara</button>
+</div>
+<p style="font-size:12px;color:#888;margin-top:10px">* Kapad tumcha, shivai aamchi.</p>
+</div>
+<div class="card"><h3>✨ Popular Designs</h3><br><p style="line-height:2">1. Katori Blouse - Gol Gala<br>2. Princess Cut Blouse<br>3. Boat Neck Blouse<br>4. Back Design - Latkan<br>5. Simple Kurti - V Gala<br>6. Frock - Ghagra Style</p></div>
+<div class="card" style="text-align:center"><h3>📍 Pata</h3><br><p>Vadi, Dist. Satara<br>📞 9699407580</p><br><a href="tel:9699407580" style="display:block;background:#25D366;color:white;padding:12px;border-radius:10px;text-decoration:none;font-weight:bold">📞 Call Kara</a></div>
+</div>
+
+<script>
+let orders = JSON.parse(localStorage.getItem('gauriFashionOrders') || '[]');
+let defaultRates = [{n:'Simple Blouse',p:150},{n:'Design / Katori Blouse',p:250},{n:'Princess Cut Blouse',p:300},{n:'Kurti / Dress',p:300},{n:'Pant / Pyjama',p:200},{n:'Frock / Ghagra',p:350},{n:'Alter / Fitting',p:50}];
+let rates = JSON.parse(localStorage.getItem('gauriRates') || JSON.stringify(defaultRates));
+
+function showPage(id, btn){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+  if(id=='list') showList();
+  if(id=='design') showRates();
+  window.scrollTo(0,0);
+}
+function calc(){
+  let t = Number(document.getElementById('total').value||0);
+  let a = Number(document.getElementById('adv').value||0);
+  document.getElementById('baki').value = t - a;
+}
+function saveOrder(){
+  let o = {name:document.getElementById('name').value,phone:document.getElementById('phone').value,type:document.getElementById('type').value,date:document.getElementById('date').value,length:document.getElementById('length').value,chest:document.getElementById('chest').value,waist:document.getElementById('waist').value,shoulder:document.getElementById('shoulder').value,sleeve:document.getElementById('sleeve').value,dand:document.getElementById('dand').value,galaF:document.getElementById('galaF').value,galaB:document.getElementById('galaB').value,total:document.getElementById('total').value,adv:document.getElementById('adv').value,baki:document.getElementById('baki').value,done:false};
+  if(!o.name){alert('Nav taka aadhi!');return;}
+  orders.unshift(o);
+  localStorage.setItem('gauriFashionOrders', JSON.stringify(orders));
+  alert('Order Save Zala! ✅');
+  showPage('list', document.querySelectorAll('.nav button')[2]);
+}
+function showList(){
+  let q = document.getElementById('search').value.toLowerCase();
+  let html = '';
+  orders.forEach((o,i)=>{
+    if(o.name.toLowerCase().includes(q)){
+      html += `<div class="order" style="opacity:${o.done?0.5:1}"><b>${o.name} - ${o.type} ${o.done?'✅ DONE':''}</b><br><div class="small">📞 ${o.phone} | 📅 ${o.date}<br>📏 L:${o.length} Chest:${o.chest} Kambar:${o.waist} Shoulder:${o.shoulder}<br>💪 Sleeve:${o.sleeve} Dand Gher:${o.dand||'-'}<br>Gala Pudhe:${o.galaF} Maghe:${o.galaB}<br>💰 Total:${o.total} Advance:${o.adv} <span class="baki">Baki:${o.baki}</span></div><button class="doneBtn" onclick="markDone(${i})">Done</button><button class="delBtn" onclick="del(${i})">Delete</button></div>`;
+    }
+  });
+  document.getElementById('listBox').innerHTML = html || '<p style="text-align:center;color:#888">Ajun order nahi</p>';
+}
+function markDone(i){orders[i].done=true;localStorage.setItem('gauriFashionOrders',JSON.stringify(orders));showList();}
+function del(i){if(confirm('Delete karu?')){orders.splice(i,1);localStorage.setItem('gauriFashionOrders',JSON.stringify(orders));showList();}}
+function showRates(){ document.getElementById('rateView').innerHTML = rates.map(r=>`<div class="rateRow"><span>${r.n}</span><b>₹${r.p}</b></div>`).join(''); }
+function toggleRateEdit(){
+  let box = document.getElementById('rateEditBox');
+  if(box.style.display=='none'){
+    box.style.display='block';
+    document.getElementById('rateInputs').innerHTML = rates.map((r,i)=>`<div class="rateEdit"><input id="rn${i}" value="${r.n}"><input id="rp${i}" type="number" value="${r.p}"><button class="miniBtn" style="background:#ef4444" onclick="delRate(${i})">✕</button></div>`).join('');
+  } else { box.style.display='none'; }
+}
+function addRateRow(){ rates.push({n:'Navin Item',p:100}); localStorage.setItem('gauriRates',JSON.stringify(rates)); showRates(); toggleRateEdit(); toggleRateEdit(); }
+function delRate(i){ if(confirm('Ha item delete karu?')){ rates.splice(i,1); localStorage.setItem('gauriRates',JSON.stringify(rates)); showRates(); toggleRateEdit(); toggleRateEdit(); } }
+function saveRates(){
+  let newRates=[];
+  for(let i=0;i<rates.length;i++){ let n=document.getElementById('rn'+i).value; let p=document.getElementById('rp'+i).value; if(n) newRates.push({n:n,p:p}); }
+  rates=newRates; localStorage.setItem('gauriRates',JSON.stringify(rates)); alert('Rate Save Zala! ✅'); document.getElementById('rateEditBox').style.display='none'; showRates();
+}
+showList(); showRates();
+</script>
+</body>
+</html>
